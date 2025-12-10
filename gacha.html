@@ -1,0 +1,208 @@
+!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>🎁 Gacha Ulang Tahun Ummi 🎉</title>
+<style>
+/* 🌸 STYLE / CSS */
+body {
+    background: radial-gradient(circle at center, #222, #000);
+    color: #fff;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    margin-top: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff6; }
+    to { text-shadow: 0 0 20px #fff; }
+}
+
+#gacha-area {
+    position: relative;
+    margin-top: 50px;
+}
+
+#gift {
+    width: 180px;
+    cursor: pointer;
+    animation: shake 1.5s infinite;
+    margin-top: 30px;
+    transition: transform 0.2s;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(3deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-3deg); }
+    100% { transform: rotate(0deg); }
+}
+
+#flash {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+
+#card-back-container,
+#card-front-container {
+    margin-top: 20px;
+    display:none;
+}
+
+#card-back, #card-front {
+    width: 200px;
+    border-radius: 10px;
+}
+
+.flip {
+    animation: flip 0.6s;
+}
+
+@keyframes flip {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(180deg); }
+}
+
+.explode {
+    animation: explode 0.3s;
+}
+
+@keyframes explode {
+    0% { opacity:1; transform: scale(1); }
+    100% { opacity:0; transform: scale(3); }
+}
+
+.info {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+#add-coin {
+    margin-top:20px;
+    padding:10px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff5c93;
+    color:white;
+    cursor:pointer;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<!-- 🎵 Musik ulang tahun -->
+<audio id="music" src="hbd.mp3" autoplay loop></audio>
+
+<h2>💖 Selamat Ulang Tahun Ummi Ku Sayang 💖</h2>
+
+<div id="gacha-area">
+    <img id="gift" src="giftbox.png">
+    <div id="flash"></div>
+
+    <div id="card-back-container">
+        <img id="card-back" src="kartu belakang.png">
+    </div>
+
+    <div id="card-front-container">
+        <img id="card-front">
+    </div>
+</div>
+
+<div class="info">
+    Klik tersisa: <span id="klik-sisa">3</span>
+</div>
+
+<button id="add-coin">Masukkan koin</button>
+
+<script>
+/* 🧠 LOGIC / JS */
+
+// Daftar kartu random
+const kartuList = [
+    "amazing.png", "antik.png", "aquarius.png",
+    "basic1.png", "basic3.png", "basic4.png",
+    "cool.png", "cute_legend.png","diamond.png",
+    "drak_legend.png","epic2.png","fantastis.png",
+    "flower.png","galaxi.png","gold.png",
+    "holo.png","holo1.png","holo_card.jpg",
+    "legend.png","mithic.png","mytich.png",
+    "premium.png","rare4.png","secret.png",
+    "secret_pink.png","super.png"
+];
+
+let klikSisa = 3;
+
+const gift = document.getElementById("gift");
+const flash = document.getElementById("flash");
+const cardBack = document.getElementById("card-back-container");
+const cardFront = document.getElementById("card-front-container");
+const frontImg = document.getElementById("card-front");
+const infoKlik = document.getElementById("klik-sisa");
+const btnCoin = document.getElementById("add-coin");
+
+gift.onclick = () => {
+    if (klikSisa <= 0) {
+        alert("💰 Harap masukan koin untuk lanjut membuka hadiah!");
+        btnCoin.style.display = "inline-block";
+        return;
+    }
+
+    klikSisa--;
+    infoKlik.textContent = klikSisa;
+
+    // Animasi goncang cepat
+    gift.style.animation = "shake 0.2s infinite";
+
+    // Flash putih meledak
+    flash.style.opacity = 1;
+    flash.classList.add("explode");
+    setTimeout(() => {
+        flash.style.opacity = 0;
+        flash.classList.remove("explode");
+    }, 300);
+
+    // Munculkan kartu belakang
+    cardBack.style.display = "block";
+
+    // Setelah 0.5 detik flip dan muncul kartu depan random
+    setTimeout(() => {
+        let randomCard = kartuList[Math.floor(Math.random() * kartuList.length)];
+        frontImg.src = randomCard;
+
+        cardFront.style.display = "block";
+        frontImg.classList.add("flip");
+
+        setTimeout(()=>{
+            frontImg.classList.remove("flip");
+        },600);
+
+        // Reset animasi gift
+        gift.style.animation = "shake 1.5s infinite";
+    }, 500);
+};
+
+// Tombol tambah koin
+btnCoin.onclick = () => {
+    klikSisa = 3;
+    infoKlik.textContent = klikSisa;
+    btnCoin.style.display = "none";
+    alert("✨ Koin berhasil dimasukkan! Kamu dapat 3 klik lagi 🎁");
+};
+</script>
+
+</body>
+</html>
